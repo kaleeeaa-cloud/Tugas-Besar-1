@@ -12,7 +12,7 @@
   --mu: #7A6E71;
   --bd: #E8DFD6;
 }
-/*tema, tta letak
+/*tema, tta letak*/
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
