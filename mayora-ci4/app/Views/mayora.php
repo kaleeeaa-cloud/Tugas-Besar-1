@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -13,3 +13,4 @@
   <script src="<?= base_url('script.js') ?>"></script>
 </body>
 </html>
+<!--- kerangka/wadah kosong, buat manggil style.css yg di line 10, buat siapin wadah kosng. trs manggl script.js -->

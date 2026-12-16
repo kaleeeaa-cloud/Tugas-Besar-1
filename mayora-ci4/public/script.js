@@ -20,7 +20,7 @@ const ROLES = {
     v: ["dash", "qc", "report"]
   }
 };
-
+//Di sinilah hampir seluruh tampilan web dirakit secara dinamis lewat JavaScript (konsep Single Page Application sederhana).Setiap kali kamu klik peran (Administrator, Production Manager, dll.) atau pindah tab menu (Dashboard, Data Master, Perintah Produksi), halaman tidak memuat ulang (refresh) dari nol—melainkan script.js yang mengganti isi di dalam <div id="root"> secara instan sambil mengambil data terbaru dari backend (api/state).
 const VN = {
   dash: "Dashboard",
   master: "Data Master",
