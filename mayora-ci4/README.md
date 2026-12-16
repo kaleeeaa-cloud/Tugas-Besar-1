@@ -16,8 +16,39 @@ di database, bukan di `localStorage`.
    - **Migration:** buat database kosong bernama `mayora_db`, lalu jalankan
      `php spark migrate` dan `php spark db:seed DemoSeeder`.
    Jangan jalankan kedua cara sekaligus.
-4. Dari folder proyek, jalankan `php spark serve --port 8091`.
-5. Buka `http://localhost:8091` dan pilih peran untuk mencoba aplikasi.
+4. Jalankan `php spark migrate` dan `php spark db:seed AuthSeeder` untuk
+   membuat tabel akun beserta akun role bawaan.
+5. Dari folder proyek, jalankan `php spark serve --port 8091`.
+6. Buka `http://localhost:8091` lalu login menggunakan salah satu akun role.
+
+## Login dan role
+
+Setelah menjalankan migration dan `php spark db:seed AuthSeeder`, gunakan akun berikut:
+
+| Role | Username | Password |
+|---|---|---|
+| Super Admin | `superadmin` | `SuperAdmin123!` |
+| Admin | `admin` | `Admin123!` |
+| Production Manager | `manager` | `Manager123!` |
+| Production Operator | `operator` | `Operator123!` |
+| Quality Control | `qc` | `Qc123456!` |
+
+Super Admin dapat mengakses seluruh modul. Hak akses lain dibatasi oleh
+session login dan filter role pada route API. Kata sandi disimpan sebagai
+password hash, bukan teks biasa.
+
+## Pengelolaan pengguna oleh Super Admin
+
+Super Admin memiliki menu **Kelola Pengguna** untuk menambah atau menghapus
+akun pekerja. Data pekerja mencakup ID pengguna, nama lengkap, username,
+tanggal lahir, role/bidang pekerjaan, departemen, nomor telepon, email, dan
+alamat. Password awal pengguna dibuat dari tanggal lahir menggunakan format
+`YYYY-MM-DD` dan disimpan sebagai password hash.
+
+Super Admin juga dapat mengedit data pekerja, melihat/menyembunyikan password
+melalui menu pengguna, dan mengganti password pekerja. Password ditampilkan
+untuk kebutuhan administratif lokal; data produksi/internal sebaiknya tidak
+menggunakan penyimpanan password plain pada deployment publik.
 
 Jika dependensi belum tersedia, jalankan `composer install` dari folder ini.
 

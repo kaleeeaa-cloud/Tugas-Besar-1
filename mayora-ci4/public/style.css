@@ -361,7 +361,7 @@ label {
   gap: 4px;
 }
 
-input, select {
+input, select, textarea {
   padding: 8px;
   border: 1px solid var(--bd);
   border-radius: 8px;
@@ -369,6 +369,15 @@ input, select {
   color: var(--tx);
   font: inherit;
   min-width: 0;
+}
+
+.employee-form {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: start;
+}
+
+.employee-form textarea {
+  resize: vertical;
 }
 
 .mini {
